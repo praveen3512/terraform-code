@@ -1,0 +1,33 @@
+trigger:
+- none
+
+pool:
+  name: Default
+
+stages:
+  - stage: 
+    jobs:
+      - job: terraforminit
+        displayName: Terraform Init
+        steps:
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/env/'
+            backendServiceArm: 'dev-svc'
+            backendAzureRmResourceGroupName: 'pra'
+            backendAzureRmStorageAccountName: 'heaven'
+            backendAzureRmContainerName: 'tfstate'
+            backendAzureRmKey: 'dev.terraform.tfstate'
+
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'plan'
+            workingDirectory: '$(System.DefaultWorkingDirectory)/env/'
+            environmentServiceNameAzureRM: 'dev-svc'
+            environmentAzureRmUseIdTokenGeneration: true
+
+
+        
